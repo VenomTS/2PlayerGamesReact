@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 120px);
+    gap: 20px;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.score-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+
+.score {
+    width: 48px;
+    height: 48px;
+    background: gold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.card {
+    width: 120px;
+    height: 160px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card:hover:not(.flipped) {
+    box-shadow: 0 0 10px lightblue;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border: 3px solid black;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-front {
+    background: gold;
+}
+
+.card-back {
+    background: white;
+    transform: rotateY(180deg);
+    font-size: 3rem;
+}
+
+.card.good .card-back {
+    border-color: lightgreen;
+}
+
+.card.bad .card-back {
+    border-color: red;
+}
+
+.empty {
+    visibility: hidden;
+}
+
+.arrow {
+    background: gold;
+    padding: 10px 28px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.arrow.winner {
+    background: lightgreen;
+}
+
+.draw-box {
+    background: gold;
+    padding: 10px 28px;
+    border-radius: 999px;
+    font-weight: bold;
+}
+
+body {
+    background: lightgray;
+    margin: 0;
+    padding: 0;
+    font-family: arial, sans-serif;
+}
+
+button {
+    font: bold 14px/1.5 "Roboto", sans-serif;
+    background-color: indianred;
+    color: darkblue;
+    border-radius: 20px;
+    width: 100px;
+    height: 50px;
+    margin: 5px;
+}
+
+button:hover {
+    background: slateblue;
+}
+
+.RTDGame {
+    text-align: center;
+    padding: 20px;
+}
+
+.RTDStartButton {
+    background: #c85e5e;
+    border: 2px solid #222;
+    padding: 12px 26px;
+    border-radius: 20px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.Board {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 20px;
+}
+
+.RTDPanelLeft {
+    width: 500px;
+    height: 300px;
+    background: #a7dff1;
+    border: 3px solid black;
+    border-radius: 10px;
+    font-size: 32px;
+    padding: 10px;
+    text-align: left;
+}
+
+.RTDPanelRight {
+    width: 500px;
+    height: 300px;
+    background: #a7dff1;
+    border: 3px solid black;
+    border-radius: 10px;
+    font-size: 32px;
+    padding: 10px;
+    text-align: left;
+}
+
+.RTDScores {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
